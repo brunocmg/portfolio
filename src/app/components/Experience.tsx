@@ -9,11 +9,12 @@ export function Experience() {
 
   const experiences = [
     {
-      title: "Desenvolvedor de Software",
-      company: "Quyro Tech",
+      title: "Desenvolvedor Backend",
+      company: "Juriza (Saas)",
       location: "Salvador, BA",
-      period: "Abr/2025 - Presente",
-      description: "Desenvolvimento autônomo de sistemas em uma startup de tecnologia, atuando desde a concepção da solução até a implementação, com foco em resolver problemas reais do negócio.",
+      period: "Jul/2025 - Presente",
+      description:
+        "Concepção e desenvolvimento autônomo de uma plataforma SaaS jurídica. Foco na estruturação de uma arquitetura escalável para resolver problemas reais.",
       current: true,
     },
     {
@@ -21,7 +22,8 @@ export function Experience() {
       company: "Praxis - Empresa Júnior",
       location: "Salvador, BA",
       period: "Set/2024 - Ago/2025",
-      description: "Desenvolvimento de websites para clientes reais, utilizando HTML, CSS e JavaScript, com prototipação e design de interfaces no Figma, priorizando usabilidade e experiência do usuário.",
+      description:
+        "Desenvolvimento de websites para clientes reais, utilizando HTML, CSS e JavaScript, com prototipação e design de interfaces no Figma, priorizando usabilidade e experiência do usuário.",
       current: false,
     },
     {
@@ -29,7 +31,8 @@ export function Experience() {
       company: "Mandacaru BAJA",
       location: "Salvador, BA",
       period: "Nov/2024 - Dez/2024",
-      description: "Aprendizado e aplicação prática em elétrica e eletrônica voltadas a projetos automotivos, com ênfase no uso de microcontroladores, integração de sensores e desenvolvimento de soluções funcionais.",
+      description:
+        "Aprendizado e aplicação prática em elétrica e eletrônica voltadas a projetos automotivos, com ênfase no uso de microcontroladores, integração de sensores e desenvolvimento de soluções funcionais.",
       current: false,
     },
   ];
