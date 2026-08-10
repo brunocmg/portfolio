@@ -26,9 +26,11 @@ export function About() {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <p className="text-lg text-gray-300 mb-6 leading-relaxed">
-              Sou um desenvolvedor backend me aprofundando em criar soluções
-              eficientes e escaláveis. Tenho grande interesse no mundo da
-              inteligência artificial e suas aplicações práticas.
+              Sou um desenvolvedor backend especializado no ecossistema Node.js
+              e TypeScript, focando em performance,
+              escalabilidade e boas práticas de engenharia de software. Busco
+              sempre aplicar meus conhecimentos na criação de APIs robustas e
+              integrações de sistemas.
             </p>
             <p className="text-lg text-gray-300 mb-6 leading-relaxed">
               Atualmente cursando Engenharia de Software na Universidade
@@ -40,7 +42,6 @@ export function About() {
               especial em tecnologias backend como Node.js, NestJS e bancos de
               dados relacionais e não-relacionais.
             </p>
-            
           </motion.div>
 
           <motion.div
@@ -57,15 +58,13 @@ export function About() {
                 <div>
                   <h3 className="mb-2">Desenvolvimento Backend</h3>
                   <p className="text-gray-400">
-                    Criação de APIs escaláveis e performáticas com Node.js,
-                    NestJS e TypeScript, utilizando bancos de dados relacionais
-                    e não-relacionais.
+                    Criação de APIs escaláveis com Node.js, NestJS e TypeScript,
+                    além de modelagem e gerenciamento de bancos de dados
+                    PostgreSQL
                   </p>
                 </div>
               </div>
             </div>
-
-            
 
             <div className="p-6 bg-black/40 rounded-lg border border-white/10 hover:border-accent transition-colors">
               <div className="flex items-start gap-4">

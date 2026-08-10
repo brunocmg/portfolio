@@ -9,32 +9,22 @@ export function Skills() {
   const skillCategories = [
     {
       title: "Backend",
-      skills: [
-        "Node.js",
-        "NestJS",
-        "TypeScript",
-        "Express",
-        "Swagger",
-        "Zod",
-        "Python",
-      ],
+      skills: ["Node.js", "NestJS", "TypeScript", "Express", "Swagger", "Zod"],
       color: "bg-purple-500",
     },
     {
       title: "Banco de Dados",
       skills: [
         "PostgreSQL",
-        "MongoDB",
         /*"Redis",*/
         "Prisma",
-        "SQLite",
         "Supabase",
       ],
       color: "bg-green-500",
     },
     {
       title: "Infraestrutura & DevOps",
-      skills: ["Git", "Docker", "Docker Compose", /*"Github Actions"*/],
+      skills: ["Git", "Docker", "Docker Compose", "Github Actions"],
       color: "bg-red-500",
     },
     {
@@ -44,8 +34,13 @@ export function Skills() {
     },
     {
       title: "Frontend",
-      skills: ["React", "Next.js", "Tailwind", "JavaScript", "Axios", "HTML", "CSS"],
+      skills: ["JavaScript", "HTML", "CSS"],
       color: "bg-blue-500",
+    },
+    {
+      title: "Metodologias",
+      skills: ["Scrum", "Kanban"],
+      color: "bg-gray-500",
     },
   ];
 

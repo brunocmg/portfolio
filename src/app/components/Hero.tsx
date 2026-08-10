@@ -16,7 +16,10 @@ export function Hero() {
   ];
 
   return (
-    <section id="hero" className="min-h-screen flex items-center justify-center px-6 relative">
+    <section
+      id="hero"
+      className="min-h-screen flex items-center justify-center px-6 relative"
+    >
       <div className="max-w-4xl mx-auto text-center">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -30,8 +33,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            Olá, eu sou{" "}
-            <span className="text-accent">Bruno Gomes</span>
+            Olá, eu sou <span className="text-accent">Bruno Gomes</span>
           </motion.h1>
 
           <motion.p
@@ -40,7 +42,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            Desenvolvedor de Software
+            Desenvolvedor Backend
           </motion.p>
 
           <motion.p
@@ -49,8 +51,8 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
           >
-            Estudante de Engenharia de Software me aprofundando em desenvolvimento backend e 
-            inteligência artificial
+            Construindo arquiteturas escaláveis e sistemas robustos com Node.js
+            e TypeScript
           </motion.p>
 
           <motion.div

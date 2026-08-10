@@ -18,24 +18,51 @@ export function Projects() {
   const projects: Project[] = [
     {
       title: "API de Catálogo de Filmes",
-      description: "API para catalogar filmes assistidos por cada usuário, com sistema de autenticação JWT, tratamento de erros e documentação Swagger. Desenvolvida com as melhores práticas de desenvolvimento backend.",
-      technologies: ["NestJS", "TypeScript", "PostgreSQL", "Jest", "Prisma", "JWT", "Bcrypt", "Swagger"],
+      description:
+        "API para catalogar filmes assistidos por cada usuário, com sistema de autenticação JWT, tratamento de erros e documentação Swagger. Desenvolvida com as melhores práticas de desenvolvimento backend.",
+      technologies: [
+        "Node.js",
+        "NestJS",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma",
+        "Jest",
+        "Docker",
+      ],
       github: "https://github.com/brunocmg/movie-catalog-api",
       image: "/movie-api-swagger.png",
     },
     {
-      title: "Pokédex",
-      description: "Aplicação web de Pokédex interativa desenvolvida com React, Vite e Material-UI. Consome a PokéAPI para exibir informações detalhadas sobre Pokémons de forma responsiva e moderna.",
-      technologies: ["React", "Vite", "Material-UI", "API REST"],
-      github: "https://github.com/brunocmg/pokedex-react-mui",
-      image: "/pokedex.png",
+      title: "Controle de Assinaturas 🚧",
+      description:
+        "API REST construída para o gerenciamento de assinaturas recorrentes, controle de planos e status de usuários. Focada em garantir integridade e confiabilidade na manipulação de dados e regras de negócio complexas.",
+      technologies: [
+        "Node.js",
+        "NestJS",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma",
+        "Jest",
+        "Docker",
+      ],
+      github: "https://github.com/brunocmg/subscription-control",
+      image: "/in-progress.png",
     },
     {
-      title: "Gerenciador Acadêmico",
-      description: "Sistema de gerenciamento acadêmico desenvolvido em Java que demonstra os principais conceitos de Programação Orientada a Objetos (POO), incluindo herança, polimorfismo, encapsulamento e abstração.",
-      technologies: ["Java", "POO", "Console Application"],
-      github: "https://github.com/brunocmg/academic-management-java",
-      image: "/tree.png",
+      title: "Encurtador de Links 🚧",
+      description:
+        "Serviço de encurtamento de URLs focado em performance e redirecionamento rápido. Arquitetura estruturada com conteinerização (Docker) para suportar alto volume de requisições de forma isolada e escalável.",
+      technologies: [
+        "Node.js",
+        "NestJS",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma",
+        "Jest",
+        "Docker",
+      ],
+      github: "https://github.com/brunocmg/link-shortener",
+      image: "/in-progress.png",
     },
   ];
 
