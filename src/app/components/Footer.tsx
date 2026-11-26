@@ -1,16 +1,13 @@
-import { Heart } from "lucide-react";
+import { useLanguage } from "../i18n/LanguageProvider";
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
+  const { t } = useLanguage();
 
   return (
-    <footer className="py-8 px-6 border-t border-white/10">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex flex-col items-center gap-4">
-          <p className="text-sm text-gray-400">
-            Feito por Bruno Gomes
-          </p>
-        </div>
+    <footer className="px-6 py-8 border-t border-line text-[13px] text-muted">
+      <div className="max-w-[1120px] mx-auto flex flex-wrap justify-between gap-2">
+        <span>Bruno Gomes</span>
+        <span>{t.footer.location}</span>
       </div>
     </footer>
   );

@@ -1,109 +1,99 @@
-import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { useState } from "react";
+import { Menu, Monitor, Moon, Sun, X } from "lucide-react";
+import { useLanguage } from "../i18n/LanguageProvider";
+import { useTheme, type ThemeMode } from "../theme/ThemeProvider";
 
 export function Header() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setIsMobileMenuOpen(false);
-    }
-  };
+  const { lang, setLang, t } = useLanguage();
+  const { mode, setMode } = useTheme();
+  const [open, setOpen] = useState(false);
 
   const navItems = [
-    { label: "Início", id: "hero" },
-    { label: "Sobre", id: "about" },
-    { label: "Experiência", id: "experience" },
-    { label: "Habilidades", id: "skills" },
-    { label: "Projetos", id: "projects" },
-    { label: "Contato", id: "contact" },
+    { label: t.nav.about, href: "#about" },
+    { label: t.nav.projects, href: "#projects" },
+    { label: t.nav.experience, href: "#experience" },
+    { label: t.nav.skills, href: "#skills" },
+    { label: t.nav.contact, href: "#contact" },
   ];
 
-  return (
-    <motion.header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-black/80 backdrop-blur-md border-b border-white/10"
-          : "bg-transparent"
-      }`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="max-w-7xl mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <motion.div
-            className="text-xl cursor-pointer"
-            whileHover={{ scale: 1.05 }}
-            onClick={() => scrollToSection("hero")}
-          >
-            <span className="text-accent">&lt;</span>
-            Bruno
-            <span className="text-accent">/&gt;</span>
-          </motion.div>
+  const themes: { mode: ThemeMode; icon: typeof Sun; label: string }[] = [
+    { mode: "light", icon: Sun, label: t.nav.light },
+    { mode: "dark", icon: Moon, label: t.nav.dark },
+    { mode: "system", icon: Monitor, label: t.nav.system },
+  ];
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
+  const segment = "flex border border-line rounded-md overflow-hidden text-xs";
+  const option = (active: boolean) =>
+    `px-2 py-1 transition-colors ${active ? "bg-chip text-fg" : "text-muted hover:text-fg"}`;
+
+  const toggles = (
+    <div className="flex items-center gap-2">
+      <div className={`${segment} font-mono`} role="group" aria-label={t.nav.language}>
+        {(["pt", "en"] as const).map((l) => (
+          <button key={l} className={option(lang === l)} onClick={() => setLang(l)} aria-pressed={lang === l}>
+            {l.toUpperCase()}
+          </button>
+        ))}
+      </div>
+      <div className={segment} role="group" aria-label={t.nav.theme}>
+        {themes.map(({ mode: m, icon: Icon, label }) => (
+          <button
+            key={m}
+            className={option(mode === m)}
+            onClick={() => setMode(m)}
+            aria-pressed={mode === m}
+            aria-label={label}
+            title={label}
+          >
+            <Icon size={14} />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur">
+      <div className="max-w-[1120px] mx-auto px-6 h-16 flex items-center gap-7">
+        <a href="#top" className="font-semibold text-[17px] whitespace-nowrap">
+          Bruno Gomes
+          <span className="ml-2 font-mono text-[11px] font-normal text-muted border border-line rounded px-1.5 py-px align-[2px]">
+            v2026
+          </span>
+        </a>
+
+        <nav className="hidden md:flex gap-6 ml-auto text-sm text-muted">
+          {navItems.map((item) => (
+            <a key={item.href} href={item.href} className="hover:text-fg transition-colors">
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="hidden md:block">{toggles}</div>
+
+        <button
+          className="md:hidden ml-auto text-muted hover:text-fg"
+          onClick={() => setOpen(!open)}
+          aria-label={t.nav.menu}
+          aria-expanded={open}
+        >
+          {open ? <X size={22} /> : <Menu size={22} />}
+        </button>
+      </div>
+
+      {open && (
+        <div className="md:hidden border-t border-line px-6 py-4 space-y-4">
+          <nav className="flex flex-col gap-3">
             {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className="relative text-sm hover:text-accent transition-colors group"
-              >
+              <a key={item.href} href={item.href} onClick={() => setOpen(false)} className="text-muted hover:text-fg">
                 {item.label}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full" />
-              </button>
+              </a>
             ))}
           </nav>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {toggles}
         </div>
-
-        {/* Mobile Navigation */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.nav
-              className="md:hidden mt-4 pb-4"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3 }}
-            >
-              {navItems.map((item, index) => (
-                <motion.button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className="block w-full text-left py-2 hover:text-accent transition-colors"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                >
-                  {item.label}
-                </motion.button>
-              ))}
-            </motion.nav>
-          )}
-        </AnimatePresence>
-      </div>
-    </motion.header>
+      )}
+    </header>
   );
 }

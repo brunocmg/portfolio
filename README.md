@@ -17,11 +17,19 @@ It includes:
 - A curated list of my development projects
 - Information about my technical skills
 - Contact section for professional opportunities
+- Portuguese and English versions
+
+## 💻 Running locally
+
+```bash
+npm install
+npm run dev
+```
 
 ## 📬 Contact
 
 Feel free to connect with me:
 
-LinkedIn: (add your link here)
+LinkedIn: https://www.linkedin.com/in/brunocmgomes/
 
-Email: (add your email here)
+Email: brunocmg2006@gmail.com

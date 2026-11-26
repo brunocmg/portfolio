@@ -1,177 +1,180 @@
-import { motion } from "motion/react";
-import { useInView } from "motion/react";
-import { useRef } from "react";
-import { ExternalLink, Github } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { useLanguage } from "../i18n/LanguageProvider";
+import { Method, SectionHead } from "./SectionHead";
 
 type Project = {
-  title: string;
-  description: string;
+  slug: string;
   technologies: string[];
   github: string;
-  image?: string;
+  demo?: string;
+  // Prints da tela em public/projects/. Com mais de um, o card mostra abas para alternar.
+  images?: { label: string; src: string }[];
+  status: "done" | "wip";
 };
 
-export function Projects() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+// Títulos e descrições ficam em i18n/translations.ts, na mesma ordem
+const projects: Project[] = [
+  {
+    slug: "movie-catalog-api",
+    technologies: ["NestJS", "TypeScript", "PostgreSQL", "Prisma", "Docker"],
+    github: "https://github.com/brunocmg/movie-catalog-api",
+    demo: "https://movie-catalog-eosin-gamma.vercel.app/",
+    images: [
+      { label: "app", src: "/projects/movie-catalog-api.png" },
+      { label: "swagger", src: "/projects/movie-api-swagger.png" },
+    ],
+    status: "done",
+  },
+  {
+    slug: "marketplace-aws",
+    technologies: ["TypeScript", "AWS CDK", "Cognito", "DynamoDB", "SQS + SNS"],
+    github: "https://github.com/brunocmg/marketplace-aws",
+    status: "wip",
+  },
+  {
+    slug: "gigdesk",
+    technologies: ["Next.js", "Vercel AI SDK", "PostgreSQL + pgvector", "Prisma", "Better Auth"],
+    github: "https://github.com/brunocmg/gigdesk",
+    status: "wip",
+  },
+  {
+    slug: "virtualized-web-cluster",
+    technologies: ["VirtualBox", "Nginx", "Locust", "Prometheus", "Grafana"],
+    github: "https://github.com/brunocmg/virtualized-web-cluster",
+    images: [{ label: "grafana", src: "/projects/virtualized-web-cluster-grafana.png" }],
+    status: "done",
+  },
+  {
+    slug: "subscription-control",
+    technologies: ["Fastify", "PostgreSQL", "Prisma", "RabbitMQ", "Vitest"],
+    github: "https://github.com/brunocmg/subscription-control",
+    status: "wip",
+  },
+];
 
-  const projects: Project[] = [
-    {
-      title: "API de Catálogo de Filmes",
-      description:
-        "API para catalogar filmes assistidos por cada usuário, com sistema de autenticação JWT, tratamento de erros e documentação Swagger. Desenvolvida com as melhores práticas de desenvolvimento backend.",
-      technologies: [
-        "Node.js",
-        "NestJS",
-        "TypeScript",
-        "PostgreSQL",
-        "Prisma",
-        "Jest",
-        "Docker",
-      ],
-      github: "https://github.com/brunocmg/movie-catalog-api",
-      image: "/movie-api-swagger.png",
-    },
-    {
-      title: "Controle de Assinaturas 🚧",
-      description:
-        "API REST construída para o gerenciamento de assinaturas recorrentes, controle de planos e status de usuários. Focada em garantir integridade e confiabilidade na manipulação de dados e regras de negócio complexas.",
-      technologies: [
-        "Node.js",
-        "NestJS",
-        "TypeScript",
-        "PostgreSQL",
-        "Prisma",
-        "Jest",
-        "Docker",
-      ],
-      github: "https://github.com/brunocmg/subscription-control",
-      image: "/in-progress.png",
-    },
-    {
-      title: "Encurtador de Links 🚧",
-      description:
-        "Serviço de encurtamento de URLs focado em performance e redirecionamento rápido. Arquitetura estruturada com conteinerização (Docker) para suportar alto volume de requisições de forma isolada e escalável.",
-      technologies: [
-        "Node.js",
-        "NestJS",
-        "TypeScript",
-        "PostgreSQL",
-        "Prisma",
-        "Jest",
-        "Docker",
-      ],
-      github: "https://github.com/brunocmg/link-shortener",
-      image: "/in-progress.png",
-    },
-  ];
+// 3 cards em cima e 2 embaixo, todos com a mesma largura.
+// Desktop: grid de 6 colunas, cada card ocupa 2; os dois de baixo começam na
+// coluna 2 para ficarem centralizados. Tablet: 2 colunas, o último centralizado.
+const gridSpan = [
+  "lg:col-span-2",
+  "lg:col-span-2",
+  "lg:col-span-2",
+  "lg:col-span-2 lg:col-start-2",
+  "md:col-span-2 md:w-[calc(50%-9px)] md:justify-self-center lg:col-span-2 lg:w-auto lg:justify-self-stretch",
+];
 
+// Imagem em 16:9, proporção de um print de tela (ex.: 1920x1080)
+function ProjectImage({ images, alt, empty }: { images?: Project["images"]; alt: string; empty: string }) {
+  const [active, setActive] = useState(0);
+
+  if (!images?.length) {
+    return (
+      <div className="aspect-video grid place-items-center bg-chip border-b border-line font-mono text-xs text-muted">
+        <span>
+          <span className="text-wip">404</span> · {empty}
+        </span>
+      </div>
+    );
+  }
+
+  const current = images[active];
   return (
-    <section id="projects" className="py-20 px-6" ref={ref}>
-      <div className="max-w-6xl mx-auto">
-        <motion.h2
-          className="text-4xl md:text-5xl mb-4 text-center"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.6 }}
-        >
-          Meus <span className="text-accent">Projetos</span>
-        </motion.h2>
-
-        <motion.p
-          className="text-center text-gray-400 mb-16 max-w-2xl mx-auto"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          Alguns dos projetos que desenvolvi para demonstrar minhas habilidades técnicas
-        </motion.p>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.title}
-              className="bg-black/40 rounded-lg overflow-hidden border border-white/10 hover:border-accent transition-all hover:shadow-xl group"
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-              transition={{ duration: 0.6, delay: 0.2 + index * 0.1 }}
+    <div className="aspect-video relative bg-chip border-b border-line">
+      <img
+        src={current.src}
+        alt={`${alt}: ${current.label}`}
+        loading="lazy"
+        className="absolute inset-0 w-full h-full object-cover object-top"
+      />
+      {images.length > 1 && (
+        <div className="absolute bottom-2 right-2 flex rounded-md overflow-hidden border border-line bg-card/90 backdrop-blur font-mono text-[11px]">
+          {images.map((image, i) => (
+            <button
+              key={image.label}
+              onClick={() => setActive(i)}
+              aria-pressed={i === active}
+              className={`px-2 py-1 transition-colors ${i === active ? "bg-accent text-on-accent" : "text-muted hover:text-fg"}`}
             >
-              {/* Header with image or gradient fallback */}
-              <div
-                className={`h-32 relative overflow-hidden ${project.image ? "bg-cover bg-center" : "bg-black/30"}`}
-                style={project.image ? { backgroundImage: `url(${project.image})` } : undefined}
-              >
-                <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-all" />
-                <div className="absolute bottom-4 right-4">
-                  <motion.a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 bg-white/20 backdrop-blur-sm rounded-lg hover:bg-white/30 transition-colors inline-flex"
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.95 }}
-                    aria-label="Ver no GitHub"
-                  >
-                    <Github className="text-white" size={20} />
-                  </motion.a>
-                </div>
-              </div>
-
-              {/* Content */}
-              <div className="p-6">
-                <h3 className="text-xl mb-3 group-hover:text-accent transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-gray-400 text-sm mb-4 leading-relaxed">
-                  {project.description}
-                </p>
-
-                {/* Technologies */}
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-1 bg-white/5 text-gray-300 rounded text-xs"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Links */}
-                <div className="flex gap-3">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm text-accent hover:underline"
-                  >
-                    <Github size={16} />
-                    Ver código
-                  </a>
-                </div>
-              </div>
-            </motion.div>
+              {image.label}
+            </button>
           ))}
         </div>
+      )}
+    </div>
+  );
+}
 
-        <motion.div
-          className="mt-12 text-center"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-        >
+export function Projects() {
+  const { t } = useLanguage();
+
+  return (
+    <section id="projects" className="px-6 py-20 md:py-24">
+      <div className="max-w-[1120px] mx-auto">
+        <SectionHead path={t.projects.path} title={t.projects.title} subtitle={t.projects.subtitle} />
+
+        <div className="grid gap-[18px] md:grid-cols-2 lg:grid-cols-6">
+          {projects.map((project, index) => {
+            const text = t.projects.items[index];
+            return (
+              <article
+                key={project.slug}
+                className={`${gridSpan[index]} flex flex-col bg-card border border-line rounded-lg overflow-hidden hover:border-accent transition-colors`}
+              >
+                <div className="px-3.5 py-2.5 bg-chip border-b border-line font-mono text-[12.5px] text-muted truncate">
+                  <Method />
+                  {t.projects.itemPath}
+                  {project.slug}
+                </div>
+
+                <ProjectImage images={project.images} alt={text.title} empty={t.projects.noImage} />
+
+                <div className="p-4 flex flex-col gap-2.5 flex-1">
+                  <h3 className="text-[17px] font-semibold">{text.title}</h3>
+                  <p className="text-sm text-muted">{text.description}</p>
+
+                  <table className="w-full text-[12.5px] mt-1">
+                    <tbody>
+                      <tr className="border-t border-line">
+                        <td className="font-mono text-muted w-[60px] py-1.5 align-top">status</td>
+                        <td className={`py-1.5 ${project.status === "done" ? "text-get" : "text-wip"}`}>
+                          {t.projects.status[project.status]}
+                        </td>
+                      </tr>
+                      <tr className="border-t border-line">
+                        <td className="font-mono text-muted py-1.5 align-top">stack</td>
+                        <td className="py-1.5">{project.technologies.join(", ")}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <div className="mt-auto pt-1 flex gap-4 text-[13.5px] font-medium">
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                      {t.projects.viewCode}
+                    </a>
+                    {project.demo && (
+                      <a href={project.demo} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                        {t.projects.viewDemo}
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="mt-10 text-center">
           <a
             href="https://github.com/brunocmg"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 border border-white/10 rounded-lg hover:border-accent hover:text-accent transition-all"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-line text-[15px] font-medium hover:border-accent transition-colors"
           >
-            <Github size={20} />
-            Ver mais no GitHub
-            <ExternalLink size={16} />
+            {t.projects.moreOnGithub}
+            <ArrowUpRight size={16} />
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
